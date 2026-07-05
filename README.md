@@ -96,6 +96,13 @@ fleettrack-pro/
 - Fuel consumption analysis
 - Route efficiency analysis
 
+## Project Presentation
+
+A sample project presentation for **Fleet Management 5** is available in `docs/presentation/`:
+
+- **[Interactive slides](docs/presentation/index.html)** — Open in a browser (arrow keys to navigate)
+- **[Markdown source](docs/presentation/PRESENTATION.md)** — 17 slides; import into PowerPoint, Google Slides, or Marp
+
 ## API Documentation
 
 API documentation available at `http://localhost:8000/api/docs`

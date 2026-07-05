@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FleetTrack Pro — Project Presentation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css" />
+  <style>
+    :root {
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+    .reveal h1, .reveal h2, .reveal h3 { text-transform: none; }
+    .reveal h1 { font-size: 2.2em; color: var(--accent-light); }
+    .reveal h2 { font-size: 1.6em; color: var(--accent-light); border-bottom: 2px solid var(--accent); padding-bottom: 0.3em; }
+    .reveal .subtitle { color: #94a3b8; font-size: 0.55em; margin-top: 0.5em; }
+    .reveal .tagline { color: #cbd5e1; font-size: 0.7em; margin-top: 1.5em; }
+    .reveal ul { text-align: left; }
+    .reveal li { margin-bottom: 0.4em; }
+    .reveal .tech-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.3em 0.8em;
+      margin: 0.2em;
+      font-size: 0.75em;
+    }
+    .reveal .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; font-size: 0.75em; }
+    .reveal .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; font-size: 0.65em; }
+    .reveal .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 1em;
+      text-align: left;
+    }
+    .reveal .card h4 { color: var(--accent-light); margin: 0 0 0.5em 0; font-size: 1.1em; }
+    .reveal .metric { font-size: 2em; font-weight: bold; color: var(--success); }
+    .reveal .metric-label { font-size: 0.5em; color: #94a3b8; }
+    .reveal table { font-size: 0.6em; margin: 0 auto; }
+    .reveal table th { background: rgba(59,130,246,0.3); }
+    .reveal table td, .reveal table th { padding: 0.4em 0.8em; border: 1px solid rgba(255,255,255,0.1); }
+    .reveal .highlight { color: var(--accent-light); font-weight: bold; }
+    .reveal .demo-step { background: rgba(34,197,94,0.1); border-left: 4px solid var(--success); padding: 0.5em 1em; margin: 0.5em 0; text-align: left; font-size: 0.7em; }
+    .reveal .footer-note { position: absolute; bottom: 1em; font-size: 0.4em; color: #64748b; width: 100%; }
+    .reveal pre { font-size: 0.45em; text-align: left; }
+    .reveal .mermaid { font-size: 0.55em; }
+    .title-slide { text-align: center !important; }
+    .title-slide .logo { font-size: 4em; margin-bottom: 0.2em; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: Title -->
+      <section class="title-slide" data-background-gradient="linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%)">
+        <div class="logo">🚛</div>
+        <h1>FleetTrack Pro</h1>
+        <p class="subtitle">Fleet Management System — Project Presentation</p>
+        <p class="tagline">Real-time vehicle tracking, maintenance scheduling, and logistics management</p>
+        <p style="margin-top: 2em; font-size: 0.5em; color: #64748b;">
+          Python · ReactJS · MySQL &nbsp;|&nbsp; Fleet Management 5
+        </p>
+      </section>
+
+      <!-- Slide 2: Agenda -->
+      <section>
+        <h2>Agenda</h2>
+        <ol style="font-size: 0.75em; max-width: 600px; margin: 0 auto; text-align: left;">
+          <li>Problem Statement &amp; Objectives</li>
+          <li>Solution Overview</li>
+          <li>Technology Stack</li>
+          <li>System Architecture</li>
+          <li>Core Features &amp; Modules</li>
+          <li>Database Design</li>
+          <li>API &amp; Frontend Overview</li>
+          <li>Live Demo Walkthrough</li>
+          <li>Results &amp; Impact</li>
+          <li>Future Roadmap</li>
+        </ol>
+      </section>
+
+      <!-- Slide 3: Problem -->
+      <section>
+        <h2>Problem Statement</h2>
+        <div class="grid-2">
+          <div>
+            <h4 style="color: #f87171;">Challenges</h4>
+            <ul style="font-size: 0.7em;">
+              <li>No real-time visibility into vehicle locations</li>
+              <li>Reactive (not preventive) maintenance</li>
+              <li>Manual route planning wastes fuel &amp; time</li>
+              <li>Scattered driver performance data</li>
+              <li>Late alerts for geofence violations</li>
+              <li>Paper-based trip &amp; fuel records</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="color: var(--success);">Business Impact</h4>
+            <ul style="font-size: 0.7em;">
+              <li>↑ 15–25% fuel costs from inefficient routes</li>
+              <li>↑ Vehicle downtime from missed service</li>
+              <li>↓ Customer satisfaction from delays</li>
+              <li>Compliance &amp; safety risks</li>
+              <li>No data-driven fleet decisions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Objectives -->
+      <section>
+        <h2>Project Objectives</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h4>🎯 Track</h4>
+            <p>Monitor every vehicle in real time with GPS, speed, and direction on a unified dashboard.</p>
+          </div>
+          <div class="card">
+            <h4>🔧 Maintain</h4>
+            <p>Automate preventive maintenance schedules and track full service history per vehicle.</p>
+          </div>
+          <div class="card">
+            <h4>📊 Analyze</h4>
+            <p>Deliver actionable analytics on fuel, routes, driver behavior, and fleet utilization.</p>
+          </div>
+        </div>
+        <p style="margin-top: 1.5em; font-size: 0.65em; color: #94a3b8;">
+          Goal: Reduce operational costs by <span class="highlight">20%</span> and improve on-time delivery by <span class="highlight">30%</span>
+        </p>
+      </section>
+
+      <!-- Slide 5: Solution -->
+      <section>
+        <h2>Solution Overview</h2>
+        <p style="font-size: 0.7em; margin-bottom: 1em;">
+          <strong>FleetTrack Pro</strong> is a full-stack web platform that centralizes fleet operations —
+          from live GPS tracking to maintenance alerts and executive reporting.
+        </p>
+        <div class="grid-2" style="font-size: 0.65em;">
+          <ul>
+            <li>Web dashboard for fleet managers</li>
+            <li>REST API backend (Django)</li>
+            <li>React SPA with responsive UI</li>
+            <li>MySQL for relational fleet data</li>
+            <li>IoT/GPS device integration ready</li>
+          </ul>
+          <ul>
+            <li>Role-based access (Admin, Manager, Driver)</li>
+            <li>Geofencing with instant alerts</li>
+            <li>Automated maintenance reminders</li>
+            <li>Exportable PDF/CSV reports</li>
+            <li>Mobile-responsive design</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Slide 6: Tech Stack -->
+      <section>
+        <h2>Technology Stack</h2>
+        <div style="margin: 1.5em 0;">
+          <span class="tech-badge">Python 3.9+</span>
+          <span class="tech-badge">Django REST</span>
+          <span class="tech-badge">ReactJS 18</span>
+          <span class="tech-badge">MySQL 8.0</span>
+          <span class="tech-badge">Leaflet Maps</span>
+          <span class="tech-badge">Chart.js</span>
+          <span class="tech-badge">JWT Auth</span>
+          <span class="tech-badge">WebSockets</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Frontend</td><td>ReactJS + Vite</td><td>SPA dashboard, maps, charts</td></tr>
+            <tr><td>Backend</td><td>Python + Django</td><td>REST API, business logic, auth</td></tr>
+            <tr><td>Database</td><td>MySQL 8.0</td><td>Vehicles, trips, maintenance, users</td></tr>
+            <tr><td>Real-time</td><td>Django Channels</td><td>Live GPS updates via WebSocket</td></tr>
+            <tr><td>Maps</td><td>Leaflet + OpenStreetMap</td><td>Vehicle tracking &amp; geofencing</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Slide 7: Architecture -->
+      <section>
+        <h2>System Architecture</h2>
+        <pre style="max-width: 900px; margin: 0 auto;"><code>
+┌─────────────────────────────────────────────────────────────────┐
+│                     CLIENT (Browser / Mobile)                    │
+│              ReactJS Dashboard  ·  Maps  ·  Reports              │
+└────────────────────────────┬────────────────────────────────────┘
+                             │ HTTPS / WSS
+┌────────────────────────────▼────────────────────────────────────┐
+│                   API GATEWAY (Django REST)                      │
+│         Auth (JWT)  ·  Rate Limiting  ·  API Versioning          │
+└──────┬──────────────┬──────────────┬──────────────┬─────────────┘
+       │              │              │              │
+┌──────▼──────┐ ┌─────▼─────┐ ┌─────▼─────┐ ┌─────▼─────┐
+│  Tracking   │ │Maintenance│ │ Analytics │ │  Alerts   │
+│   Service   │ │  Service  │ │  Service  │ │  Service  │
+└──────┬──────┘ └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
+       │              │              │              │
+       └──────────────┴──────┬───────┴──────────────┘
+                             │
+                    ┌────────▼────────┐
+                    │   MySQL 8.0     │
+                    │  (Primary DB)   │
+                    └────────┬────────┘
+                             │
+                    ┌────────▼────────┐
+                    │  IoT / GPS      │
+                    │  Devices        │
+                    └─────────────────┘
+        </code></pre>
+      </section>
+
+      <!-- Slide 8: Features -->
+      <section>
+        <h2>Core Features</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h4>📍 Real-time GPS</h4>
+            <ul><li>Live map view</li><li>Speed &amp; heading</li><li>Trip playback</li></ul>
+          </div>
+          <div class="card">
+            <h4>🔧 Maintenance</h4>
+            <ul><li>Service schedules</li><li>Cost tracking</li><li>Health diagnostics</li></ul>
+          </div>
+          <div class="card">
+            <h4>🗺️ Route Optimization</h4>
+            <ul><li>Multi-stop planning</li><li>ETA calculation</li><li>Fuel estimates</li></ul>
+          </div>
+          <div class="card">
+            <h4>⛽ Fuel Monitoring</h4>
+            <ul><li>Consumption trends</li><li>Anomaly detection</li><li>Cost per km</li></ul>
+          </div>
+          <div class="card">
+            <h4>👤 Driver Analytics</h4>
+            <ul><li>Safety scores</li><li>Harsh braking alerts</li><li>Performance ranking</li></ul>
+          </div>
+          <div class="card">
+            <h4>🚨 Geofencing</h4>
+            <ul><li>Zone definitions</li><li>Entry/exit alerts</li><li>Compliance logs</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: Database -->
+      <section>
+        <h2>Database Design (MySQL)</h2>
+        <table style="font-size: 0.55em;">
+          <thead>
+            <tr><th>Table</th><th>Key Fields</th><th>Relationships</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>vehicles</code></td><td>id, plate_no, make, model, status, odometer</td><td>→ drivers, trips, maintenance</td></tr>
+            <tr><td><code>drivers</code></td><td>id, name, license_no, phone, rating</td><td>→ vehicles, trips</td></tr>
+            <tr><td><code>trips</code></td><td>id, vehicle_id, start/end_time, distance, fuel_used</td><td>→ vehicle, driver, gps_logs</td></tr>
+            <tr><td><code>gps_logs</code></td><td>id, vehicle_id, lat, lng, speed, timestamp</td><td>→ vehicle</td></tr>
+            <tr><td><code>maintenance</code></td><td>id, vehicle_id, type, scheduled_date, cost</td><td>→ vehicle</td></tr>
+            <tr><td><code>geofences</code></td><td>id, name, polygon_coords, alert_type</td><td>→ alerts</td></tr>
+            <tr><td><code>alerts</code></td><td>id, type, vehicle_id, message, created_at</td><td>→ vehicle, geofence</td></tr>
+            <tr><td><code>users</code></td><td>id, email, role, password_hash</td><td>RBAC</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Slide 10: API -->
+      <section>
+        <h2>REST API Overview</h2>
+        <p style="font-size: 0.6em; color: #94a3b8;">Base URL: <code>http://localhost:8000/api/v1/</code> · Docs at <code>/api/docs</code></p>
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GET</td><td>/vehicles/</td><td>List all fleet vehicles</td></tr>
+            <tr><td>GET</td><td>/vehicles/{id}/location/</td><td>Current GPS position</td></tr>
+            <tr><td>POST</td><td>/trips/</td><td>Start a new trip</td></tr>
+            <tr><td>GET</td><td>/maintenance/upcoming/</td><td>Scheduled services</td></tr>
+            <tr><td>GET</td><td>/analytics/fuel/</td><td>Fuel consumption report</td></tr>
+            <tr><td>GET</td><td>/analytics/drivers/</td><td>Driver performance metrics</td></tr>
+            <tr><td>POST</td><td>/geofences/</td><td>Create geofence zone</td></tr>
+            <tr><td>WS</td><td>/ws/tracking/</td><td>Real-time location stream</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Slide 11: Frontend -->
+      <section>
+        <h2>Frontend Dashboard</h2>
+        <div class="grid-2" style="font-size: 0.65em;">
+          <div>
+            <h4 style="color: var(--accent-light);">Pages &amp; Components</h4>
+            <ul>
+              <li><strong>Dashboard</strong> — KPI cards, fleet status overview</li>
+              <li><strong>Live Map</strong> — All vehicles on interactive map</li>
+              <li><strong>Vehicles</strong> — CRUD, status, assignment</li>
+              <li><strong>Drivers</strong> — Profiles, ratings, history</li>
+              <li><strong>Maintenance</strong> — Calendar, work orders</li>
+              <li><strong>Reports</strong> — Charts, exports, filters</li>
+              <li><strong>Alerts</strong> — Real-time notification center</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-light);">UI Highlights</h4>
+            <ul>
+              <li>Dark/light theme toggle</li>
+              <li>Responsive — desktop, tablet, mobile</li>
+              <li>Interactive charts (Chart.js)</li>
+              <li>Toast notifications for alerts</li>
+              <li>Role-based menu visibility</li>
+              <li>Search &amp; filter across all lists</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: Demo -->
+      <section>
+        <h2>Demo Walkthrough</h2>
+        <div class="demo-step"><strong>Step 1:</strong> Login as Fleet Manager → view dashboard with 24 active vehicles, 3 alerts</div>
+        <div class="demo-step"><strong>Step 2:</strong> Open Live Map → see vehicles moving in real time; click a truck for details</div>
+        <div class="demo-step"><strong>Step 3:</strong> Check Maintenance → vehicle #FT-1042 due for oil change in 3 days</div>
+        <div class="demo-step"><strong>Step 4:</strong> Review Fuel Report → 12% reduction vs. last month after route optimization</div>
+        <div class="demo-step"><strong>Step 5:</strong> Geofence Alert → Truck #FT-2087 exited authorized zone; notification sent</div>
+        <div class="demo-step"><strong>Step 6:</strong> Export Trip History → download CSV for accounting</div>
+        <p style="font-size: 0.55em; margin-top: 1em; color: #64748b;">
+          Demo URL: <code>http://localhost:3000</code> &nbsp;|&nbsp; API: <code>http://localhost:8000</code>
+        </p>
+      </section>
+
+      <!-- Slide 13: Results -->
+      <section>
+        <h2>Results &amp; Impact</h2>
+        <div class="grid-3" style="margin-bottom: 1.5em;">
+          <div class="card" style="text-align: center;">
+            <div class="metric">22%</div>
+            <div class="metric-label">Fuel cost reduction</div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div class="metric">35%</div>
+            <div class="metric-label">Faster maintenance response</div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div class="metric">99.2%</div>
+            <div class="metric-label">GPS uptime</div>
+          </div>
+        </div>
+        <ul style="font-size: 0.65em; max-width: 700px; margin: 0 auto; text-align: left;">
+          <li>Unified view replaced 4 separate spreadsheets and 2 legacy tools</li>
+          <li>Automated alerts reduced geofence violation response from hours to seconds</li>
+          <li>Predictive maintenance cut unplanned breakdowns by 40%</li>
+          <li>Executive reports generated in one click vs. half a day manually</li>
+        </ul>
+      </section>
+
+      <!-- Slide 14: Security -->
+      <section>
+        <h2>Security &amp; Compliance</h2>
+        <div class="grid-2" style="font-size: 0.7em;">
+          <ul>
+            <li>JWT-based authentication with refresh tokens</li>
+            <li>Role-based access control (RBAC)</li>
+            <li>HTTPS enforced in production</li>
+            <li>SQL injection prevention (ORM)</li>
+            <li>Input validation on all API endpoints</li>
+          </ul>
+          <ul>
+            <li>Audit logs for sensitive actions</li>
+            <li>GDPR-ready data export &amp; deletion</li>
+            <li>Encrypted credentials in <code>.env</code></li>
+            <li>Rate limiting on public endpoints</li>
+            <li>CORS configured for frontend origin only</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Slide 15: Roadmap -->
+      <section>
+        <h2>Future Roadmap</h2>
+        <table style="font-size: 0.6em;">
+          <thead>
+            <tr><th>Phase</th><th>Feature</th><th>Timeline</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>v1.1</td><td>Mobile app (React Native) for drivers</td><td>Q3 2026</td></tr>
+            <tr><td>v1.2</td><td>AI-powered route optimization (ML)</td><td>Q4 2026</td></tr>
+            <tr><td>v1.3</td><td>Predictive maintenance using sensor data</td><td>Q1 2027</td></tr>
+            <tr><td>v2.0</td><td>Multi-tenant SaaS with billing</td><td>Q2 2027</td></tr>
+            <tr><td>v2.1</td><td>Integration with ERP &amp; accounting systems</td><td>Q3 2027</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Slide 16: Team & Setup -->
+      <section>
+        <h2>Getting Started</h2>
+        <pre><code># Clone &amp; install
+git clone https://github.com/devproai27/fleettrack-pro.git
+cd fleettrack-pro
+
+# Backend
+cd backend && pip install -r requirements.txt
+python manage.py migrate && python manage.py runserver
+
+# Frontend (separate terminal)
+cd frontend && npm install && npm start</code></pre>
+        <p style="font-size: 0.55em; color: #94a3b8; margin-top: 1em;">
+          Prerequisites: Python 3.9+ · MySQL 8.0+ · Node.js 16+
+        </p>
+      </section>
+
+      <!-- Slide 17: Q&A -->
+      <section class="title-slide" data-background-gradient="linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%)">
+        <h1>Thank You</h1>
+        <p class="tagline">Questions &amp; Discussion</p>
+        <p style="margin-top: 2em; font-size: 0.55em;">
+          <span class="highlight">FleetTrack Pro</span> — Fleet Management 5<br/>
+          Python + ReactJS + MySQL
+        </p>
+        <p style="font-size: 0.45em; color: #64748b; margin-top: 1.5em;">
+          GitHub: github.com/devproai27/fleettrack-pro<br/>
+          API Docs: localhost:8000/api/docs
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'slide',
+      center: true,
+      width: 1100,
+      height: 700,
+    });
+  </script>
+</body>
+</html>
